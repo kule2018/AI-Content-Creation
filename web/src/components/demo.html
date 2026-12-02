@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DeepSeek UI · 组件库风格指南</title>
+<!-- 组件库设计令牌 + 基础控件 + 工具类（与 Vue 组件共用同一套样式） -->
+<link rel="stylesheet" href="./ds/theme.css" />
+<style>
+  /* 演示页自身的排版（不属于组件库） */
+  body { padding: 0; }
+  .demo { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+  .demo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+  .demo-title { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .demo-sub { margin: 8px 0 0; color: var(--ds-text-3); font-size: 14px; }
+  .demo-brand {
+    width: 44px; height: 44px; flex: none;
+    display: grid; place-items: center;
+    border-radius: 12px; background: var(--ds-brand); color: #fff;
+    font-weight: 700; font-size: 15px;
+  }
+  .demo-section { margin-top: 40px; }
+  .demo-section > h2 {
+    margin: 0 0 4px; font-size: 18px; font-weight: 650;
+    padding-left: 10px; border-left: 3px solid var(--ds-brand);
+  }
+  .demo-section > p { margin: 0 0 16px; color: var(--ds-text-3); font-size: 13px; }
+  .demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .demo-label { font-size: 12px; color: var(--ds-text-3); width: 100%; margin-bottom: -4px; }
+  /* 主题切换按钮（演示页专用） */
+  .theme-toggle {
+    height: 34px; padding: 0 14px;
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm);
+    background: var(--ds-bg-elevated); color: var(--ds-text-2);
+    font-size: 13px; cursor: pointer;
+  }
+  .theme-toggle:hover { border-color: var(--ds-border-strong); color: var(--ds-text); }
+  /* 代码块 */
+  .demo-code {
+    margin: 0; padding: 14px 16px;
+    background: var(--ds-bg-code); border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-md);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; line-height: 1.7; color: var(--ds-text-2);
+    overflow-x: auto; white-space: pre;
+  }
+  .demo-code b { color: var(--ds-brand); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="demo">
+
+  <!-- ================= 页头 ================= -->
+  <header class="demo-head">
+    <div style="display:flex;gap:14px;align-items:center;">
+      <span class="demo-brand">DS</span>
+      <div>
+        <h1 class="demo-title">DeepSeek UI</h1>
+        <p class="demo-sub">Vue 3 组件库 · 设计令牌 + 46 个组件 · 明暗双主题 · 零第三方 UI 依赖</p>
+      </div>
+    </div>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">
+      <span id="themeIcon">🌙</span><span id="themeText">深色模式</span>
+    </button>
+  </header>
+
+  <!-- ================= 按钮 ================= -->
+  <section class="demo-section">
+    <h2>按钮 Button</h2>
+    <p>5 种语义 × 3 种尺寸，支持加载态、图标、块级。对应组件 <code class="ds-code">DsButton</code>。</p>
+    <div class="demo-row">
+      <button class="ds-btn ds-btn-primary ds-btn-md">主要按钮</button>
+      <button class="ds-btn ds-btn-default ds-btn-md">次级按钮</button>
+      <button class="ds-btn ds-btn-ghost ds-btn-md">描边按钮</button>
+      <button class="ds-btn ds-btn-danger ds-btn-md">危险按钮</button>
+      <button class="ds-btn ds-btn-text ds-btn-md">文字按钮</button>
+    </div>
+    <div class="demo-row">
+      <button class="ds-btn ds-btn-primary ds-btn-sm">小</button>
+      <button class="ds-btn ds-btn-primary ds-btn-md">中</button>
+      <button class="ds-btn ds-btn-primary ds-btn-lg">大</button>
+      <button class="ds-btn ds-btn-primary ds-btn-md is-loading"><span class="ds-btn-spin"></span><span class="ds-btn-label">加载中</span></button>
+      <button class="ds-btn ds-btn-primary ds-btn-md" disabled>禁用</button>
+      <button class="ds-btn ds-btn-primary ds-btn-md is-block" style="flex:1;">块级按钮</button>
+    </div>
+  </section>
+
+  <!-- ================= 表单控件 ================= -->
+  <section class="demo-section">
+    <h2>表单 Form Controls</h2>
+    <p>输入框 / 文本域 / 下拉 / 复选 / 单选 / 开关 / 滑块 / 评分。对应 <code class="ds-code">DsInput DsSelect DsCheckbox DsRadio DsSwitch DsSlider DsRate</code>。</p>
+    <div class="demo-grid">
+      <div>
+        <span class="demo-label">输入框（聚焦有品牌色光环）</span>
+        <input class="ds-input" placeholder="请输入内容" />
+      </div>
+      <div>
+        <span class="demo-label">禁用态</span>
+        <input class="ds-input" placeholder="禁用" disabled />
+      </div>
+      <div>
+        <span class="demo-label">下拉选择</span>
+        <select class="ds-select"><option>DeepSeek-V3</option><option>DeepSeek-R1</option></select>
+      </div>
+      <div>
+        <span class="demo-label">文本域</span>
+        <textarea class="ds-textarea" rows="2" placeholder="多行输入…"></textarea>
+      </div>
+    </div>
+    <div class="demo-row" style="margin-top:12px;">
+      <label class="ds-checkbox"><input type="checkbox" checked /><span>复选框（已选）</span></label>
+      <label class="ds-checkbox"><input type="checkbox" /><span>复选框</span></label>
+      <label class="ds-checkbox is-indeterminate"><input type="checkbox" /><span>半选</span></label>
+      <label class="ds-radio"><input type="radio" name="r" checked /><span>单选 A</span></label>
+      <label class="ds-radio"><input type="radio" name="r" /><span>单选 B</span></label>
+    </div>
+    <div class="demo-row">
+      <span class="ds-switch is-on"><span class="ds-switch__track"></span><span>开关（开）</span></span>
+      <span class="ds-switch"><span class="ds-switch__track"></span><span>开关（关）</span></span>
+    </div>
+  </section>
+
+  <!-- ================= 数据展示 ================= -->
+  <section class="demo-section">
+    <h2>数据展示 Display</h2>
+    <p>卡片 / 标签 / 徽标 / 头像 / 描述列表 / 步骤条 / 骨架屏。对应 <code class="ds-code">DsCard DsTag DsBadge DsAvatar DsDescriptions DsSteps DsSkeleton</code>。</p>
+    <div class="demo-grid">
+      <div class="ds-card" style="padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="color:var(--ds-text-3);font-size:13px;">今日调用</span>
+          <span class="ds-tag">+12.5%</span>
+        </div>
+        <div style="font-size:26px;font-weight:650;margin-top:6px;">1,284</div>
+        <div style="font-size:12px;color:var(--ds-text-3);margin-top:2px;">较昨日 <span style="color:var(--ds-up);">↑ 红涨</span> · <span style="color:var(--ds-down);">↓ 绿跌</span></div>
+      </div>
+      <div class="ds-card" style="padding:16px;display:flex;flex-direction:column;gap:10px;">
+        <span class="demo-label" style="width:auto;">标签 Tag</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="ds-tag">默认</span>
+          <span class="ds-tag is-ok">成功</span>
+          <span class="ds-tag is-warn">警告</span>
+          <span class="ds-tag is-err">错误</span>
+          <span class="ds-tag is-muted">中性</span>
+        </div>
+      </div>
+      <div class="ds-card" style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+        <span class="demo-label" style="width:auto;">头像 Avatar / 徽标 Badge</span>
+        <div style="display:flex;gap:14px;align-items:center;">
+          <span style="width:40px;height:40px;border-radius:50%;background:var(--ds-brand);color:#fff;display:grid;place-items:center;font-weight:600;">DS</span>
+          <span style="position:relative;display:inline-flex;">
+            <span style="width:40px;height:40px;border-radius:50%;background:var(--ds-text-2);color:#fff;display:grid;place-items:center;font-weight:600;">AI</span>
+            <sup style="position:absolute;top:0;right:0;transform:translate(50%,-50%);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ds-danger);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;">9</sup>
+          </span>
+          <sup style="min-width:8px;width:8px;height:8px;padding:0;border-radius:50%;background:var(--ds-success);display:inline-block;"></sup>
+        </div>
+      </div>
+      <div class="ds-card" style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+        <span class="demo-label" style="width:auto;">骨架屏 Skeleton</span>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="width:100%;height:14px;border-radius:6px;background:var(--ds-bg-skeleton);animation:ds-skel-breathe 1.6s ease-in-out infinite;"></span>
+          <span style="width:80%;height:14px;border-radius:6px;background:var(--ds-bg-skeleton);animation:ds-skel-breathe 1.6s ease-in-out infinite;"></span>
+          <span style="width:60%;height:14px;border-radius:6px;background:var(--ds-bg-skeleton);animation:ds-skel-breathe 1.6s ease-in-out infinite;"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 导航 ================= -->
+  <section class="demo-section">
+    <h2>导航 Navigation</h2>
+    <p>选项卡 / 分段控制 / 分页 / 面包屑 / 菜单。对应 <code class="ds-code">DsTabs DsSegmented DsPagination DsBreadcrumb DsMenu</code>。</p>
+    <div class="demo-row" style="border-bottom:1px solid var(--ds-border);padding-bottom:0;">
+      <span style="padding:10px 14px;color:var(--ds-brand);font-weight:600;border-bottom:2px solid var(--ds-brand);margin-bottom:-1px;">对话</span>
+      <span style="padding:10px 14px;color:var(--ds-text-2);">知识库</span>
+      <span style="padding:10px 14px;color:var(--ds-text-2);">设置</span>
+    </div>
+    <div class="demo-row" style="background:var(--ds-bg-soft);border-radius:10px;padding:3px;display:inline-flex;">
+      <span style="padding:6px 14px;border-radius:8px;background:var(--ds-bg-elevated);color:var(--ds-brand);font-weight:600;font-size:13px;box-shadow:var(--ds-shadow-sm);">日</span>
+      <span style="padding:6px 14px;border-radius:8px;color:var(--ds-text-2);font-size:13px;">周</span>
+      <span style="padding:6px 14px;border-radius:8px;color:var(--ds-text-2);font-size:13px;">月</span>
+    </div>
+    <div class="demo-row" style="gap:6px;align-items:center;">
+      <span style="color:var(--ds-text-2);font-size:13px;cursor:pointer;">首页</span>
+      <span style="color:var(--ds-text-3);">/</span>
+      <span style="color:var(--ds-text-2);font-size:13px;cursor:pointer;">系统管理</span>
+      <span style="color:var(--ds-text-3);">/</span>
+      <span style="color:var(--ds-text);font-weight:600;font-size:13px;">用户列表</span>
+    </div>
+    <div class="demo-row">
+      <button class="ds-btn ds-btn-default ds-btn-sm" style="min-width:28px;padding:0 6px;">‹</button>
+      <button class="ds-btn ds-btn-sm" style="min-width:28px;padding:0 6px;background:var(--ds-brand);border-color:var(--ds-brand);color:#fff;">1</button>
+      <button class="ds-btn ds-btn-default ds-btn-sm" style="min-width:28px;padding:0 6px;">2</button>
+      <button class="ds-btn ds-btn-default ds-btn-sm" style="min-width:28px;padding:0 6px;">3</button>
+      <span style="color:var(--ds-text-3);font-size:13px;">…</span>
+      <button class="ds-btn ds-btn-default ds-btn-sm" style="min-width:28px;padding:0 6px;">42</button>
+      <button class="ds-btn ds-btn-default ds-btn-sm" style="min-width:28px;padding:0 6px;">›</button>
+      <span style="color:var(--ds-text-3);font-size:13px;margin-left:4px;">共 420 条</span>
+    </div>
+  </section>
+
+  <!-- ================= 反馈 ================= -->
+  <section class="demo-section">
+    <h2>反馈 Feedback</h2>
+    <p>提示条 / 弹窗 / 抽屉 / 进度 / 结果页。对应 <code class="ds-code">DsAlert DsModal DsDrawer DsProgress DsResult DsToast</code>。</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;gap:10px;padding:10px 14px;border-radius:10px;background:var(--ds-brand-soft);font-size:13px;align-items:flex-start;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--ds-brand)" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:2px;"><path d="M12 16v-4m0-4h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/></svg>
+        <div><b>深度思考已开启</b><div style="color:var(--ds-text-2);margin-top:2px;">R1 模型会在回答前展示推理过程。</div></div>
+      </div>
+      <div style="display:flex;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(22,163,74,.08);font-size:13px;align-items:flex-start;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--ds-success)" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:2px;"><path d="M20 6 9 17l-5-5"/></svg>
+        <div><b>部署成功</b><div style="color:var(--ds-text-2);margin-top:2px;">服务已在 43.133.182.29:8080 上线。</div></div>
+      </div>
+      <div style="display:flex;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(217,119,6,.08);font-size:13px;align-items:flex-start;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--ds-warning)" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:2px;"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <div><b>配额即将用尽</b><div style="color:var(--ds-text-2);margin-top:2px;">本月剩余 8% 调用额度。</div></div>
+      </div>
+    </div>
+    <div class="demo-row" style="margin-top:16px;">
+      <span style="flex:1;height:8px;border-radius:999px;background:var(--ds-bg-hover);overflow:hidden;">
+        <span style="display:block;width:64%;height:100%;border-radius:999px;background:var(--ds-brand);"></span>
+      </span>
+      <span style="font-size:13px;color:var(--ds-text-3);min-width:38px;text-align:right;">64%</span>
+    </div>
+  </section>
+
+  <!-- ================= 用法 ================= -->
+  <section class="demo-section">
+    <h2>接入方式 Usage</h2>
+    <p>在 main.ts 一键安装，或按需引入。</p>
+    <pre class="demo-code">// main.ts
+import { createApp } from 'vue'
+import App from './App.vue'
+import { <b>installDsUi</b> } from './components'
+
+installDsUi(createApp(App))   // 注册全部组件 + 引入设计令牌
+
+// 按需引入
+import { DsButton, BaseForm } from './components'
+
+// 主题切换（任意组件内）
+import { useTheme } from './components'
+const { isDark, toggleTheme } = useTheme()</pre>
+  </section>
+
+</div>
+
+<script>
+  // 演示页主题切换：切 <html data-theme>，与 useTheme 逻辑一致
+  function toggleTheme() {
+    const html = document.documentElement;
+    const dark = html.dataset.theme !== 'dark';
+    html.dataset.theme = dark ? 'dark' : 'light';
+    document.getElementById('themeIcon').textContent = dark ? '☀️' : '🌙';
+    document.getElementById('themeText').textContent = dark ? '浅色模式' : '深色模式';
+  }
+</script>
+</body>
+</html>
