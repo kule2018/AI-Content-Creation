@@ -1,0 +1,129 @@
+- generic [ref=f2e3]:
+  - complementary [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - generic [ref=f2e6]: AI
+      - generic [ref=f2e7]:
+        - generic [ref=f2e8]: 矩阵运营中台
+        - generic [ref=f2e9]: AI 内容 · 分发 · 获客
+    - button "+ 新建内容" [ref=f2e11]
+    - navigation [ref=f2e14]:
+      - link "• 工作台" [ref=f2e15] [cursor=pointer]:
+        - /url: /dashboard
+        - emphasis [ref=f2e17]: •
+        - generic [ref=f2e18]: 工作台
+      - generic [ref=f2e19]:
+        - generic [ref=f2e20] [cursor=pointer]:
+          - generic [ref=f2e24]: AI 创作台
+          - generic [ref=f2e25]: ›
+        - generic [ref=f2e26]:
+          - link "• 内容创作" [ref=f2e27] [cursor=pointer]:
+            - /url: /create/content
+            - emphasis [ref=f2e29]: •
+            - generic [ref=f2e30]: 内容创作
+          - link "• 品牌知识库" [ref=f2e31] [cursor=pointer]:
+            - /url: /create/knowledge
+            - emphasis [ref=f2e33]: •
+            - generic [ref=f2e34]: 品牌知识库
+          - link "• 视频生成" [ref=f2e35] [cursor=pointer]:
+            - /url: /create/video
+            - emphasis [ref=f2e37]: •
+            - generic [ref=f2e38]: 视频生成
+          - link "• 审核队列" [ref=f2e39] [cursor=pointer]:
+            - /url: /create/review
+            - emphasis [ref=f2e41]: •
+            - generic [ref=f2e42]: 审核队列
+          - link "• 模板库" [ref=f2e43] [cursor=pointer]:
+            - /url: /create/templates
+            - emphasis [ref=f2e45]: •
+            - generic [ref=f2e46]: 模板库
+      - generic [ref=f2e48] [cursor=pointer]:
+        - generic [ref=f2e52]: AI 能力
+        - generic [ref=f2e53]: ›
+      - generic [ref=f2e55] [cursor=pointer]:
+        - generic [ref=f2e59]: 素材中心
+        - generic [ref=f2e60]: ›
+      - generic [ref=f2e62] [cursor=pointer]:
+        - generic [ref=f2e66]: 矩阵账号
+        - generic [ref=f2e67]: ›
+      - generic [ref=f2e69] [cursor=pointer]:
+        - generic [ref=f2e73]: 排期与发布
+        - generic [ref=f2e74]: ›
+      - generic [ref=f2e76] [cursor=pointer]:
+        - generic [ref=f2e80]: 智能获客
+        - generic [ref=f2e81]: ›
+      - generic [ref=f2e83] [cursor=pointer]:
+        - generic [ref=f2e87]: 数据复盘
+        - generic [ref=f2e88]: ›
+      - generic [ref=f2e90] [cursor=pointer]:
+        - generic [ref=f2e94]: 合规中心
+        - generic [ref=f2e95]: ›
+      - generic [ref=f2e97] [cursor=pointer]:
+        - generic [ref=f2e101]: 系统设置
+        - generic [ref=f2e102]: ›
+    - generic [ref=f2e103]:
+      - button "深色模式" [ref=f2e104] [cursor=pointer]
+      - button "收起侧边栏" [ref=f2e108] [cursor=pointer]
+  - generic [ref=f2e112]:
+    - banner [ref=f2e113]:
+      - navigation "面包屑" [ref=f2e115]:
+        - generic [ref=f2e116] [cursor=pointer]: AI 创作台
+        - generic [ref=f2e117]: /
+        - generic [ref=f2e118]: 品牌知识库
+      - generic [ref=f2e119]:
+        - generic [ref=f2e121] [cursor=pointer]:
+          - generic [ref=f2e122]: 默认团队
+          - button "✕" [ref=f2e124]
+        - generic [ref=f2e127]: 超级管理员
+        - textbox "搜索菜单（Ctrl/⌘ + K）" [ref=f2e134]
+        - generic [ref=f2e135]:
+          - button "任务中心" [ref=f2e136] [cursor=pointer]
+          - emphasis [ref=f2e139]: "4"
+        - button "通知" [ref=f2e141] [cursor=pointer]
+        - button "未 未登录" [ref=f2e146] [cursor=pointer]:
+          - generic [ref=f2e147]: 未
+          - generic [ref=f2e148]: 未登录
+    - navigation [ref=f2e149]:
+      - generic [ref=f2e150] [cursor=pointer]: 工作台
+      - generic [ref=f2e151] [cursor=pointer]:
+        - text: 用量统计
+        - generic [ref=f2e152]: ✕
+      - generic [ref=f2e153] [cursor=pointer]:
+        - text: 品牌知识库
+        - generic [ref=f2e154]: ✕
+    - main [ref=f2e155]:
+      - generic [ref=f2e156]:
+        - alert [ref=f2e157]:
+          - paragraph [ref=f2e161]: 知识库用于「喂事实」而不是「喂文风」：产品参数、价格、售后政策、合规话术等。AI 生成时会自动匹配并前置注入，命中记录可在审计日志查看。
+        - generic [ref=f2e162]:
+          - generic [ref=f2e163]:
+            - textbox "请输入关键字搜索" [ref=f2e167]
+            - generic [ref=f2e168]:
+              - generic [ref=f2e169]: 请选择
+              - button "匹配测试" [ref=f2e175]
+          - generic [ref=f2e177]:
+            - button "新增知识" [ref=f2e179]
+            - generic [ref=f2e183]:
+              - button "刷新" [ref=f2e184] [cursor=pointer]
+              - button "导出当前页" [ref=f2e187] [cursor=pointer]
+          - table [ref=f2e193]:
+            - rowgroup [ref=f2e194]:
+              - row [ref=f2e195]:
+                - columnheader "标题" [ref=f2e196]
+                - columnheader "类型" [ref=f2e198]
+                - columnheader "内容摘要" [ref=f2e200]
+                - columnheader "关键词" [ref=f2e202]
+                - columnheader "权重" [ref=f2e204]
+                - columnheader "状态" [ref=f2e206]
+                - columnheader "更新时间" [ref=f2e208]
+                - columnheader "操作" [ref=f2e210]
+            - rowgroup
+          - generic [ref=f2e212]:
+            - generic [ref=f2e213]: 共 0 条
+            - combobox [ref=f2e215] [cursor=pointer]:
+              - option "10 条/页" [selected]
+              - option "20 条/页"
+              - option "50 条/页"
+            - button "‹" [disabled] [ref=f2e216]
+            - button "1" [ref=f2e217] [cursor=pointer]
+            - button "›" [disabled] [ref=f2e218]
+  - status

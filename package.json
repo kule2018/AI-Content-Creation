@@ -1,0 +1,22 @@
+{
+  "name": "ai-social-matrix",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI 社交媒体矩阵运营系统（NestJS + MySQL + Vue 3）",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev:web": "npm -w web run dev",
+    "dev:server": "npm -w server run start:dev",
+    "build": "npm -w web run build && npm -w server run build",
+    "build:web": "npm -w web run build",
+    "build:server": "npm -w server run build",
+    "typecheck": "npm -w web run typecheck && npm -w server run typecheck",
+    "db:migrate": "npm -w server run db:migrate",
+    "migration:run": "npm -w server run migration:run",
+    "migration:revert": "npm -w server run migration:revert",
+    "migration:show": "npm -w server run migration:show"
+  }
+}

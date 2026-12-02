@@ -1,0 +1,138 @@
+# 生产部署编排：MySQL + Redis + API + Worker + Web(Nginx)
+# 首次启动：docker compose up -d --build
+# 数据库迁移：DB_MIGRATIONS_RUN=true 时 API 启动自动执行 src/database/migrations
+# 能力自检：curl http://localhost:8080/api/health/capabilities （应返回 sharp/ffmpeg 均 supported=true）
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASS:-change-me-root}
+      MYSQL_DATABASE: ${DB_NAME:-ai_social_matrix}
+      TZ: Asia/Shanghai
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      target: api
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      AUTH_ENABLED: "true"
+      JWT_SECRET: ${JWT_SECRET:-please-change-this-secret}
+      # 凭证加密密钥（AES-256-GCM）：API 与 Worker 必须完全一致，
+      # 否则 Worker 解不开 API 落库的账号凭证 / 平台 appSecret，发布与回填会全量失败。
+      # 生产必须显式提供（≥16 位随机值），未设置时 compose 直接报错，避免带默认密钥上线。
+      APP_SECRET: ${APP_SECRET:?APP_SECRET 未设置：请提供 ≥16 位随机值，用于加密 API Key / 平台密钥 / 账号凭证}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASS: ${DB_PASS:-change-me-root}
+      DB_NAME: ${DB_NAME:-ai_social_matrix}
+      DB_MIGRATIONS_RUN: "true"
+      REDIS_ENABLED: "true"
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      # 定时任务（数据回填 / 账号巡检 / OAuth 续期）：多 API 实例时只让一个实例为 true
+      SCHEDULER_ENABLED: ${SCHEDULER_ENABLED:-true}
+      # 前端地址：OAuth 回调完成后跳回这里；平台回调基地址需为公网可访问入口
+      WEB_BASE_URL: ${WEB_BASE_URL:-http://localhost:8080}
+      PLATFORM_REDIRECT_BASE: ${PLATFORM_REDIRECT_BASE:-http://localhost:8080}
+      # 跨域白名单（同源部署可留空）
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      # 平台回拉素材用的对外地址，必须是对外可访问的入口
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL:-http://localhost:8080}
+      STORAGE_DRIVER: local
+      STORAGE_LOCAL_DIR: /app/uploads
+      # 媒体合规 / 渲染：不配置时降级为「本地启发式 + 明确 unsupported」，不会假装通过
+      MEDIA_NSFW_URL: ${MEDIA_NSFW_URL:-}
+      MEDIA_NSFW_TOKEN: ${MEDIA_NSFW_TOKEN:-}
+      MEDIA_REVIEW_FRAMES: ${MEDIA_REVIEW_FRAMES:-6}
+      OCR_BIN: ${OCR_BIN:-tesseract}
+      OCR_LANG: ${OCR_LANG:-chi_sim+eng}
+      ASR_API_URL: ${ASR_API_URL:-}
+      ASR_API_KEY: ${ASR_API_KEY:-}
+      ASR_MODEL: ${ASR_MODEL:-whisper-1}
+      TTS_API_URL: ${TTS_API_URL:-}
+      TTS_API_KEY: ${TTS_API_KEY:-}
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # 队列消费者：与 API 共用镜像，只是入口换成 worker（REDIS_ENABLED=true 才会消费 BullMQ）
+  worker:
+    build:
+      context: .
+      target: api
+    command: ["node", "server/dist/worker"]
+    environment:
+      NODE_ENV: production
+      # Worker 会加载 AuthModule（JwtModule），生产环境缺 JWT_SECRET 会启动即退出
+      JWT_SECRET: ${JWT_SECRET:-please-change-this-secret}
+      # 必须与 API 使用同一把 APP_SECRET，否则无法解密账号凭证 / 平台 appSecret
+      APP_SECRET: ${APP_SECRET:?APP_SECRET 未设置：请提供 ≥16 位随机值，且与 API 保持一致}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASS: ${DB_PASS:-change-me-root}
+      DB_NAME: ${DB_NAME:-ai_social_matrix}
+      REDIS_ENABLED: "true"
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL:-http://localhost:8080}
+      PLATFORM_REDIRECT_BASE: ${PLATFORM_REDIRECT_BASE:-http://localhost:8080}
+      STORAGE_DRIVER: local
+      STORAGE_LOCAL_DIR: /app/uploads
+      # Worker 也可能消费数字人 / 混剪任务，同样需要 ffmpeg 相关配置
+      MEDIA_NSFW_URL: ${MEDIA_NSFW_URL:-}
+      ASR_API_URL: ${ASR_API_URL:-}
+      ASR_API_KEY: ${ASR_API_KEY:-}
+      TTS_API_URL: ${TTS_API_URL:-}
+      TTS_API_KEY: ${TTS_API_KEY:-}
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      target: web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  redis_data:
+  uploads:

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+uploads/
+preview.log
+preview.err
+.env
+.env.local
+*.log
+.DS_Store
+.vscode/
+.idea/
+docker-build.*
