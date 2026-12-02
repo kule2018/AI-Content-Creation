@@ -1,0 +1,224 @@
+/* ==========================================================================
+ * ds/form.css —— 表单排版系统
+ * --------------------------------------------------------------------------
+ * 为什么单独一个文件：
+ *   DsField 只负责「标签 + 控件 + 提示」的语义结构，具体排版（间距、栅格、
+ *   标签字号、必填星号）必须全站统一，否则每个页面各写一套 flex 就会出现
+ *   「标签 16px、控件 220px、一行一个」这种松散排版。
+ *
+ * 覆盖的容器（各页面只需挂类名，不再写局部样式）：
+ *   .filter-bar      列表页顶部筛选栏（自适应网格，控件等宽）
+ *   .filter-actions  筛选栏底部操作按钮组（独占一行，左对齐）
+ *   .form-bar        基础资料页行内录入条（BOM 清单头等，同筛选栏规则）
+ *   .reg-form        打印 / 开票等「登记型」表单（同筛选栏规则）
+ *   .head-form       单据页表头（多列栅格，字段多时自动铺开）
+ *   .form-grid       弹窗新增/编辑表单（两列栅格，可 .is-full 跨列）
+ *   .dlg-form        弹窗内纵向表单（单列，字段少时用）
+ *
+ * 栅格一律用 auto-fill + minmax，宽屏自动多列、窄屏自动单列，不需要写媒体查询。
+ * ========================================================================== */
+
+/* ============================== 1. 表单项本体 ============================== */
+
+/* 单项：标签在上、控件在下，间距 6px（统一节奏，不随页面变化） */
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0; /* 允许在栅格里被压缩，长文本走省略号 */
+}
+
+/* 标签：13px / 500，深灰；比控件文字小半级，视觉上不抢控件 */
+.ds-field-label {
+  font-size: var(--ds-font-sm);
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--ds-text-2);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 必填星号：紧跟标签，红色，不占额外行高 */
+.ds-field-required::after {
+  content: '*';
+  margin-left: 3px;
+  color: var(--ds-danger);
+  font-weight: 600;
+}
+
+/* 说明 / 错误：12px 辅助文字，与控件再留 2px 呼吸 */
+.ds-field-hint,
+.ds-field-error {
+  font-size: var(--ds-font-xs);
+  line-height: 1.5;
+  margin-top: -2px;
+}
+.ds-field-hint {
+  color: var(--ds-text-3);
+}
+.ds-field-error {
+  color: var(--ds-danger);
+}
+
+/* 插槽控件填满字段宽度：避免出现「字段 600px、控件 160px」的空洞 */
+.ds-field > .ds-input-wrap,
+.ds-field > .ds-select,
+.ds-field > .ds-dp,
+.ds-field > .ds-textarea,
+.ds-field > input,
+.ds-field > select,
+.ds-field > textarea,
+.ds-field > .ds-cascader {
+  width: 100%;
+}
+
+/* 字段内的按钮组（如「取消 / 保存」以外的行内动作）不被拉伸 */
+.ds-field > .ds-btn {
+  align-self: flex-start;
+}
+
+/* ============================== 2. 筛选栏 ============================== */
+
+/*
+ * 自适应网格：每个字段最小 220px，容器变宽自动增加列数。
+ * 通过 --filter-min 可按页面调整最小列宽（字段少的页面可放大到 260px）。
+ */
+.filter-bar,
+.form-bar,
+.reg-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--filter-min, 220px), 1fr));
+  gap: 14px 16px;
+  align-items: start;
+}
+
+/* 筛选栏里的日期区间等「成对」字段，允许单独占宽一点 */
+.filter-bar > .is-wide {
+  grid-column: span 2;
+}
+
+/* 操作按钮组：始终独占一行、左对齐，与最后一个字段留 2px 修正基线 */
+.filter-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* 兼容旧的写法：字段里直接塞按钮时，按操作组呈现（不再是一条窄格子） */
+.filter-bar > .ds-field:has(> .ds-btn),
+.form-bar > .ds-field:has(> .ds-btn),
+.reg-form > .ds-field:has(> .ds-btn) {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.filter-bar > .ds-field:has(> .ds-btn) > .ds-btn,
+.form-bar > .ds-field:has(> .ds-btn) > .ds-btn,
+.reg-form > .ds-field:has(> .ds-btn) > .ds-btn {
+  align-self: center;
+}
+
+/* ============================== 3. 单据表头 ============================== */
+
+/* 表头字段多（单号 / 日期 / 往来单位 / 仓库 / 业务员…），列宽略窄、行距略松 */
+.head-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px 16px;
+  margin-bottom: 12px;
+}
+
+/* 备注等长文本字段跨两列 */
+.head-form > .is-wide {
+  grid-column: span 2;
+}
+
+/* 裸表单（没有栅格容器包裹，如登录页的 <form>）：自动纵向排布 + 统一行距 */
+form:has(> .ds-field) {
+  display: grid;
+  gap: 16px;
+}
+form:has(> .ds-field) > .ds-btn {
+  margin-top: 2px;
+}
+
+/* ============================== 4. 弹窗表单 ============================== */
+/* 弹窗新增 / 编辑：固定两列（弹窗宽度 680 左右时最稳），窄屏降为单列 */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+
+/* 文本域、说明块等跨整行 */
+.form-grid > .is-full {
+  grid-column: 1 / -1;
+}
+
+/* 弹窗内纵向单列表单 */
+.dlg-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .head-form,
+  .filter-bar,
+  .form-bar,
+  .reg-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================== 5. 只在表单里生效的控件细节 ============================== */
+
+/* 原生文件选择框：跟其他控件同高同圆角，避免弹窗里出现未美化的默认控件 */
+.ds-field input[type='file'] {
+  width: 100%;
+  min-height: var(--ds-ctl-h-md);
+  padding: 6px 10px;
+  font-size: var(--ds-font-sm);
+  color: var(--ds-text-2);
+  background: var(--ds-bg-elevated);
+  border: 1px dashed var(--ds-border-strong);
+  border-radius: var(--ds-radius-sm);
+  cursor: pointer;
+}
+.ds-field input[type='file']:hover {
+  border-color: var(--ds-brand);
+  color: var(--ds-text);
+}
+.ds-field input[type='file']::file-selector-button {
+  margin-right: 10px;
+  padding: 4px 12px;
+  font-size: var(--ds-font-sm);
+  color: var(--ds-text);
+  background: var(--ds-bg-hover);
+  border: 0;
+  border-radius: var(--ds-radius-xs);
+  cursor: pointer;
+}
+.ds-field input[type='file']::file-selector-button:hover {
+  background: var(--ds-bg-active);
+}
+
+/* 单选 / 复选横排：与控件同高，垂直居中 */
+.radio-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  min-height: var(--ds-ctl-h-md);
+}

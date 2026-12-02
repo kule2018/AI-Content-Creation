@@ -1,0 +1,543 @@
+/* ==========================================================================
+ * ds/theme.css —— DeepSeek UI 设计系统基础样式
+ * --------------------------------------------------------------------------
+ * 作用：整个组件库的唯一「设计令牌」来源 + 基础控件与工具类。
+ *   1) 设计令牌：全部 --ds-* CSS 变量，浅色为默认，深色挂在 :root[data-theme='dark']；
+ *      主题切换只需切 <html data-theme>，无需重编译（见 ds/theme.ts 的 useTheme）。
+ *   2) 基础重置：盒模型、滚动条、焦点样式、选中色，保证跨页面一致。
+ *   3) 基础控件：.ds-input / .ds-select / .ds-checkbox / .ds-radio / .ds-switch
+ *      等原生形态控件，DsField 的插槽内容与配置化表单（BaseForm）共用。
+ *   4) 工具类：.ds-card / .ds-tag / .ds-hint / .ds-section-title 等高频排版类。
+ *   5) 全局关键帧：ds-spin（转圈）、ds-blink（流式光标）供各组件 scoped 样式引用。
+ *
+ * 使用方式（三种任选其一）：
+ *   a) main.ts: import 'ds/theme.css'（或让 index.ts 代为引入）；
+ *   b) 页面:    <link rel="stylesheet" href="./ds/theme.css">；
+ *   c) 调用 installDsUi(app) 时会自动引入本文件。
+ * ========================================================================== */
+
+/* ============================== 设计令牌 · 浅色 ============================== */
+:root {
+  /* ---- 品牌色（DeepSeek 蓝） ---- */
+  --ds-brand: #4d6bfe;
+  --ds-brand-hover: #3b5bf0;
+  --ds-brand-active: #2f49d6;
+  --ds-brand-soft: rgba(77, 107, 254, 0.1); /* 淡背景：选中行 / 拖拽悬停 */
+  --ds-brand-weak: rgba(77, 107, 254, 0.16); /* 稍深淡背景：徽标底 */
+  --ds-on-brand: #ffffff; /* 品牌底上的文字色 */
+
+  /* ---- 语义色 ---- */
+  --ds-success: #16a34a;
+  --ds-danger: #dc2626;
+  --ds-warning: #d97706;
+  /* 涨跌色（中国习惯：涨红 / 跌绿） */
+  --ds-up: #e5484d;
+  --ds-down: #16a34a;
+
+  /* ---- 背景阶梯 ---- */
+  --ds-bg: #ffffff; /* 页面最底层 */
+  --ds-bg-soft: #f7f8fa; /* 侧边栏 / 次级区块 */
+  --ds-bg-elevated: #ffffff; /* 卡片 / 弹层 */
+  --ds-bg-hover: #f2f3f5; /* 悬停灰 */
+  --ds-bg-active: #e9eaee; /* 按下灰 */
+  --ds-bg-code: #f7f8fa; /* 代码块底 */
+  --ds-bg-skeleton: #eef0f3; /* 骨架屏 */
+
+  /* ---- 文字阶梯 ---- */
+  --ds-text: #1a1d21; /* 主文字 */
+  --ds-text-2: #4e5561; /* 次文字 */
+  --ds-text-3: #8a9099; /* 辅助文字 / 占位符 */
+
+  /* ---- 线条 ---- */
+  --ds-border: #e8eaed; /* 常规边框 */
+  --ds-border-strong: #d5d8dd; /* 强边框 / 虚线框 */
+  --ds-divider: #eef0f2; /* 分割线（更浅） */
+
+  /* ---- 阴影 ---- */
+  --ds-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --ds-shadow-md: 0 4px 14px rgba(16, 24, 40, 0.1);
+  --ds-shadow-lg: 0 14px 38px rgba(16, 24, 40, 0.16);
+
+  /* ---- 遮罩 / 毛玻璃 ---- */
+  --ds-mask: rgba(15, 20, 28, 0.45); /* 弹层遮罩 */
+  --ds-frosted: rgba(255, 255, 255, 0.72); /* 加载半透明底 */
+
+  /* ---- 圆角 ---- */
+  --ds-radius-xs: 6px;
+  --ds-radius-sm: 8px;
+  --ds-radius: 10px;
+  --ds-radius-md: 10px;
+  --ds-radius-lg: 14px;
+  --ds-radius-full: 999px;
+
+  /* ---- 字号 ---- */
+  --ds-font-xs: 12px;
+  --ds-font-sm: 13px;
+  --ds-font-md: 14px;
+  --ds-font-lg: 16px;
+  --ds-font-2xl: 20px;
+
+  /* ---- 间距 ---- */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+
+  /* ---- 动效 ---- */
+  --ds-dur-fast: 0.15s;
+  --ds-dur: 0.2s;
+  --ds-dur-slow: 0.3s;
+  --ds-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- 布局 ---- */
+  --ds-sidebar-w: 248px; /* 侧边栏展开宽度 */
+  --ds-content-max: 1080px; /* 页面内容最大宽度 */
+
+  /* ---- 控件高度（输入类控件统一节奏） ---- */
+  --ds-ctl-h-sm: 30px;
+  --ds-ctl-h-md: 36px;
+  --ds-ctl-h-lg: 42px;
+}
+
+/* ============================== 设计令牌 · 深色 ============================== */
+:root[data-theme='dark'] {
+  --ds-brand: #6484ff;
+  --ds-brand-hover: #7c98ff;
+  --ds-brand-active: #4d6bfe;
+  --ds-brand-soft: rgba(100, 132, 255, 0.14);
+  --ds-brand-weak: rgba(100, 132, 255, 0.22);
+  --ds-on-brand: #ffffff;
+
+  --ds-success: #34d399;
+  --ds-danger: #f87171;
+  --ds-warning: #fbbf24;
+  --ds-up: #f87171;
+  --ds-down: #34d399;
+
+  --ds-bg: #17181c;
+  --ds-bg-soft: #1d1e23;
+  --ds-bg-elevated: #1f2026;
+  --ds-bg-hover: #26272e;
+  --ds-bg-active: #2f3038;
+  --ds-bg-code: #131417;
+  --ds-bg-skeleton: #26272e;
+
+  --ds-text: #edeef2;
+  --ds-text-2: #a9aeb8;
+  --ds-text-3: #7c828e;
+
+  --ds-border: #2c2d33;
+  --ds-border-strong: #3a3b42;
+  --ds-divider: #23242a;
+
+  --ds-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ds-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --ds-shadow-lg: 0 14px 38px rgba(0, 0, 0, 0.6);
+
+  --ds-mask: rgba(0, 0, 0, 0.6);
+  --ds-frosted: rgba(23, 24, 28, 0.72);
+}
+
+/* ================================ 基础重置 ================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 按钮统一扁平化：去掉浏览器原生的立体边框与渐变底色，
+   未显式写样式的按钮不再呈现 3D 外观（组件自身定义的样式会覆盖这里） */
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--ds-font-md);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 滚动条：细一点，颜色跟随主题 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--ds-border-strong);
+  border-radius: var(--ds-radius-full);
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 统一焦点态：品牌色细环，不改变布局 */
+:focus-visible {
+  outline: 2px solid var(--ds-brand);
+  outline-offset: 1px;
+}
+
+::selection {
+  background: var(--ds-brand-weak);
+}
+
+/* ============================ 基础控件（原生形态） ============================
+ * 这些类给「配置化表单 + DsField 插槽」使用：直接用原生元素，
+ * 样式与 DsInput / DsSelect 等组件完全一致，避免两套视觉。
+ * ============================================================================ */
+
+/* ---- 输入框 / 文本域 ----
+ * 注意：下拉一律写 `select.ds-select` 限定标签名。
+ * DsSelect 组件根节点的类名也叫 .ds-select（自绘触发器），若不限定标签，
+ * 这里的高度/边框/右侧箭头背景图会叠加到组件外框上，最终表现为
+ * 「外框多一条边框 + 右侧出现第二个箭头」（曾出现在打印页、往来页的筛选栏）。
+ */
+.ds-input,
+select.ds-select,
+.ds-textarea {
+  width: 100%;
+  font-family: inherit;
+  color: var(--ds-text);
+  background: var(--ds-bg-elevated);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  transition: border-color var(--ds-dur-fast) var(--ds-ease), box-shadow var(--ds-dur-fast) var(--ds-ease);
+  appearance: none;
+}
+
+.ds-input,
+select.ds-select {
+  height: var(--ds-ctl-h-md);
+  padding: 0 12px;
+  font-size: var(--ds-font-md);
+  line-height: 1.5;
+}
+
+.ds-textarea {
+  padding: 8px 12px;
+  font-size: var(--ds-font-md);
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.ds-input::placeholder,
+.ds-textarea::placeholder {
+  color: var(--ds-text-3);
+}
+
+.ds-input:hover:not(:disabled):not(:focus),
+select.ds-select:hover:not(:disabled):not(:focus),
+.ds-textarea:hover:not(:disabled):not(:focus) {
+  border-color: var(--ds-border-strong);
+}
+
+.ds-input:focus,
+select.ds-select:focus,
+.ds-textarea:focus {
+  outline: none;
+  border-color: var(--ds-brand);
+  box-shadow: 0 0 0 3px var(--ds-brand-soft);
+}
+
+.ds-input:disabled,
+select.ds-select:disabled,
+.ds-textarea:disabled {
+  background: var(--ds-bg-hover);
+  color: var(--ds-text-3);
+  cursor: not-allowed;
+}
+
+/* 原生 select 右侧箭头（用背景图绘制，不依赖图标库） */
+select.ds-select {
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a9099' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+/* 危险态：校验失败时由 DsField 追加 */
+.ds-input.is-error,
+select.ds-select.is-error,
+.ds-textarea.is-error {
+  border-color: var(--ds-danger);
+}
+.ds-input.is-error:focus,
+select.ds-select.is-error:focus,
+.ds-textarea.is-error:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+/* ---- 复选框 ---- */
+.ds-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ds-font-md);
+  color: var(--ds-text-2);
+  cursor: pointer;
+  user-select: none;
+}
+.ds-checkbox input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-xs);
+  background: var(--ds-bg-elevated);
+  cursor: pointer;
+  transition: background var(--ds-dur-fast) var(--ds-ease), border-color var(--ds-dur-fast) var(--ds-ease);
+}
+.ds-checkbox input:hover:not(:disabled) {
+  border-color: var(--ds-brand);
+}
+.ds-checkbox input:checked {
+  background: var(--ds-brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat;
+  border-color: var(--ds-brand);
+}
+.ds-checkbox input:disabled {
+  background: var(--ds-bg-hover);
+  cursor: not-allowed;
+}
+/* 半选态：品牌色底 + 白色小横杠 */
+.ds-checkbox.is-indeterminate input {
+  background: var(--ds-brand);
+  border-color: var(--ds-brand);
+  position: relative;
+}
+.ds-checkbox.is-indeterminate input::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 8px;
+  height: 2px;
+  border-radius: 1px;
+  background: #fff;
+}
+.ds-checkbox.is-disabled {
+  color: var(--ds-text-3);
+  cursor: not-allowed;
+}
+
+/* ---- 单选框 ---- */
+.ds-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ds-font-md);
+  color: var(--ds-text-2);
+  cursor: pointer;
+  user-select: none;
+}
+.ds-radio input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 50%;
+  background: var(--ds-bg-elevated);
+  cursor: pointer;
+  transition: border-color var(--ds-dur-fast) var(--ds-ease), box-shadow var(--ds-dur-fast) var(--ds-ease);
+}
+.ds-radio input:hover:not(:disabled) {
+  border-color: var(--ds-brand);
+}
+.ds-radio input:checked {
+  border-color: var(--ds-brand);
+  box-shadow: inset 0 0 0 4px var(--ds-bg-elevated);
+  background: var(--ds-brand);
+}
+.ds-radio input:disabled {
+  background: var(--ds-bg-hover);
+  cursor: not-allowed;
+}
+.ds-radio.is-disabled {
+  color: var(--ds-text-3);
+  cursor: not-allowed;
+}
+
+/* ---- 开关 ---- */
+.ds-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ds-font-md);
+  color: var(--ds-text-2);
+  cursor: pointer;
+  user-select: none;
+}
+.ds-switch__track {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  flex: none;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-border-strong);
+  transition: background var(--ds-dur) var(--ds-ease);
+}
+.ds-switch__track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--ds-shadow-sm);
+  transition: transform var(--ds-dur) var(--ds-ease);
+}
+.ds-switch.is-on .ds-switch__track {
+  background: var(--ds-brand);
+}
+.ds-switch.is-on .ds-switch__track::after {
+  transform: translateX(18px);
+}
+.ds-switch.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ================================ 工具类 ================================ */
+
+/* 单行省略 */
+.ds-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 卡片：页面内容的标准容器 */
+.ds-card {
+  background: var(--ds-bg-elevated);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  transition: box-shadow var(--ds-dur) var(--ds-ease), border-color var(--ds-dur) var(--ds-ease);
+}
+.ds-card--hover:hover {
+  box-shadow: var(--ds-shadow-sm);
+  border-color: var(--ds-border-strong);
+}
+.ds-card--flat {
+  border: none;
+  box-shadow: var(--ds-shadow-sm);
+}
+
+/* 区块小标题（如「1. 上传题目照片」） */
+.ds-section-title {
+  margin: 0 0 var(--ds-space-3);
+  font-size: var(--ds-font-md);
+  font-weight: 600;
+  color: var(--ds-text);
+}
+
+/* 两端对齐行 */
+.ds-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+}
+
+/* 灰色辅助文案 */
+.ds-hint {
+  margin: 0;
+  font-size: var(--ds-font-xs);
+  color: var(--ds-text-3);
+  line-height: 1.6;
+}
+
+/* 标签（静态形态；交互态用 DsTag 组件） */
+.ds-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-brand-soft);
+  color: var(--ds-brand);
+  font-size: var(--ds-font-xs);
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.ds-tag.is-ok {
+  background: rgba(22, 163, 74, 0.12);
+  color: var(--ds-success);
+}
+.ds-tag.is-err {
+  background: rgba(220, 38, 38, 0.12);
+  color: var(--ds-danger);
+}
+.ds-tag.is-warn {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--ds-warning);
+}
+.ds-tag.is-muted {
+  background: var(--ds-bg-hover);
+  color: var(--ds-text-3);
+}
+
+/* 行内代码 */
+.ds-code {
+  padding: 1px 6px;
+  border-radius: var(--ds-radius-xs);
+  background: var(--ds-bg-hover);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  color: var(--ds-text-2);
+}
+
+/* 链接 */
+.ds-link {
+  color: var(--ds-brand);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ds-link:hover {
+  text-decoration: underline;
+}
+
+/* =============================== 全局关键帧 ===============================
+ * 说明：scoped 样式里的 animation 只能引用「全局」定义的 @keyframes，
+ * 因此各组件共用的转圈 / 闪烁动画统一在这里注册一次。
+ * ========================================================================== */
+@keyframes ds-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ds-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
